@@ -1,0 +1,13 @@
+[plugin]
+id = "novalink-downloader"
+name = "下载器"
+version = "1.0.0"
+author = "Eric8844"
+description = "在侧边栏加一个下载器入口：贴直链、选位置，按启动器设置的线程数下载。"
+icon = "icon.png"
+entry = "index.js"
+
+[extensions]
+hooks = []
+ui = ["nav.footer"]
+services = []
