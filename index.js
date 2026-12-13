@@ -122,9 +122,13 @@ export async function init(host) {
   // 宿主带这个命令就直接取插件目录里的样式，取不到也不影响功能。
   void (async () => {
     try {
+      const css = await tauriInvoke("lumen_plugin_style", { id: "novalink-downloader" });
+      if (!css) return;
+      // 插件被重新装载时，旧的样式标签不能留成第二份
+      document.querySelectorAll('style[data-plugin="novalink-downloader"]').forEach((old) => old.remove());
       const tag = document.createElement("style");
       tag.dataset.plugin = "novalink-downloader";
-      tag.textContent = await tauriInvoke("lumen_plugin_style", { id: "novalink-downloader" });
+      tag.textContent = css;
       document.head.appendChild(tag);
     } catch {
       // 没有样式命令就保持原生控件外观，下载本身照常
@@ -1067,6 +1071,9 @@ export async function init(host) {
       close();
       if (root) root.remove();
       if (trigger) trigger.remove();
+      document
+        .querySelectorAll('style[data-plugin="novalink-downloader"]')
+        .forEach((tag) => tag.remove());
       root = null;
       trigger = null;
       listEl = null;

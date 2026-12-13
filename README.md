@@ -87,3 +87,8 @@ C:\Users\<用户名>\AppData\Local\NovaLink Lumen Next\userdata\plugins\novalink
 删除 `plugins/novalink-downloader` 文件夹，重启启动器。
 
 面板里记住的最近目录和完成记录存在启动器自己的本地数据里，不会跟着插件文件夹一起删掉。
+
+## 更新记录
+
+- **1.0.1**：重载时不再留下重复的样式标签，卸载时把入口、面板和样式一起清掉。
+- **1.0.0**：首个版本，支持直链、选择位置、按启动器线程数下载、最近目录与完成记录。
